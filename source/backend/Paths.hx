@@ -441,6 +441,30 @@ inline static public function getTextFromFile(key:String, ?ignoreMods:Bool = fal
 
 	public static var currentTrackedSounds:Map<String, Sound> = [];
 	public static function returnSound(key:String, ?path:String, ?modsAllowed:Bool = true, ?beepOnNull:Bool = true)
+{
+    var file:String = getPath(Language.getFileTranslation(key) + '.$SOUND_EXT', SOUND, path, modsAllowed);
+
+    if (!currentTrackedSounds.exists(file))
+    {
+        #if sys
+        if (FileSystem.exists(file))
+            currentTrackedSounds.set(file, Sound.fromFile(file));
+        #end
+
+        if (!currentTrackedSounds.exists(file) && OpenFlAssets.exists(file, SOUND))
+            currentTrackedSounds.set(file, OpenFlAssets.getSound(file));
+
+        if (!currentTrackedSounds.exists(file) && beepOnNull)
+        {
+            trace('SOUND NOT FOUND: $key, PATH: $path');
+            FlxG.log.error('SOUND NOT FOUND: $key, PATH: $path');
+            return FlxAssets.getSound('flixel/sounds/beep');
+        }
+    }
+
+    localTrackedAssets.push(file);
+    return currentTrackedSounds.get(file);
+}
 	{
 		var file:String = getPath(Language.getFileTranslation(key) + '.$SOUND_EXT', SOUND, path, modsAllowed);
 
