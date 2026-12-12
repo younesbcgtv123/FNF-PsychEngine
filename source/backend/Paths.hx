@@ -289,11 +289,16 @@ class Paths
 inline static public function getTextFromFile(key:String, ?ignoreMods:Bool = false):String
 {
     var path:String = getPath(key, TEXT, null, !ignoreMods);
+
     #if sys
     if (FileSystem.exists(path))
         return File.getContent(path);
     #end
-    return OpenFlAssets.exists(path, TEXT) ? OpenFlAssets.getText(path) : null;
+
+    if (OpenFlAssets.exists(path, TEXT))
+        return OpenFlAssets.getText(path);
+
+    return null;
 }
 
 	inline static public function font(key:String)
