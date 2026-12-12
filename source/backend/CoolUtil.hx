@@ -44,16 +44,22 @@ class CoolUtil
 	inline public static function capitalize(text:String)
 		return text.charAt(0).toUpperCase() + text.substr(1).toLowerCase();
 
-	inline public static function coolTextFile(path:String):Array<String>
-	{
-		var daList:String = null;
-		#if (sys && MODS_ALLOWED)
-		if(FileSystem.exists(path)) daList = File.getContent(path);
-		#else
-		if(Assets.exists(path)) daList = Assets.getText(path);
-		#end
-		return daList != null ? listFromString(daList) : [];
-	}
+	
+ inline public static function coolTextFile(path:String):Array<String>
+{
+    var daList:String = null;
+
+    #if (sys && MODS_ALLOWED)
+    if (FileSystem.exists(path))
+        daList = File.getContent(path);
+    #end
+
+    if (daList == null && Assets.exists(path))
+        daList = Assets.getText(path);
+
+    return daList != null ? listFromString(daList) : [];
+}
+
 
 	inline public static function colorFromString(color:String):FlxColor
 	{
